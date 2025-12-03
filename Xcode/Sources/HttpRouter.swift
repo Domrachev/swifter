@@ -120,8 +120,8 @@ open class HttpRouter {
     ///   - count: The number of elements if the route to match
     private func findHandler(_ node: inout Node, params: inout [String: String], pattern: [String], matchedNodes: inout [Node], index: Int, count: Int) {
 
-        if index < count, let pathToken = pattern[index].removingPercentEncoding {
-
+        if index < count {
+			let pathToken = pattern[index]
             var currentIndex = index + 1
             let variableNodes = node.nodes.filter { $0.0.first == ":" }
             if let variableNode = variableNodes.first {
@@ -159,7 +159,8 @@ open class HttpRouter {
 
                 let startStarNodeKeys = startStarNode.nodes.keys
                 currentIndex += 1
-                while currentIndex < count, let pathToken = pattern[currentIndex].removingPercentEncoding {
+                while currentIndex < count {
+					let pathToken = pattern[currentIndex]
                     currentIndex += 1
                     if startStarNodeKeys.contains(pathToken) {
                         findHandler(&startStarNode.nodes[pathToken]!, params: &params, pattern: pattern, matchedNodes: &matchedNodes, index: currentIndex, count: count)
